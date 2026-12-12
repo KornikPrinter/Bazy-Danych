@@ -1,0 +1,83 @@
+<dialog id="item-dialog" class="scroll">
+    <div class="dialog-header">
+        <img id="dialog-item-image" src="" alt="">
+
+        <h2 id="dialog-title"></h2>
+
+        <button type="button" id="dialog-close">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+                <polygon points="2,3 3,2 8,7 13,2 14,3 9,8 14,13 13,14 8,9 3,14 2,13 7,8"/>
+            </svg>
+        </button>
+    </div>
+    <div id="dialog-user-info">
+        <div>
+            <span>In Inventory:</span>
+            <span id="dialog-user-items">0</span>
+        </div>
+        <div>
+            <span>Purse:</span>
+            <div>
+                <span id="dialog-user-purse">0</span>
+                <span>Coins</span>
+            </div>
+        </div>
+    </div>
+    <div id="dialog-message" hidden></div>
+    <div id="dialog-actions">
+        <button type="button" id="dialog-insta-buy" class="dialog-action-button">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 7 L7 7 L11 22 L25 22 L28 10 L8 10"/>
+                <circle cx="11" cy="26" r="2"/>
+                <circle cx="25" cy="26" r="2"/>
+            </svg>
+            <span>Buy Instantly</span>
+        </button>
+        <button type="button" id="dialog-insta-sell" class="dialog-action-button">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="21" cy="6" rx="7" ry="2"/>
+                <path d="M14 6 V12 M28 6 V26"/>
+                <path d="M14 11 A7 2 0 0 0 28 11"/>
+                <path d="M20.3 17.97 A7 2 0 0 0 28 16"/>
+                <path d="M20 22.97 A7 2 0 0 0 28 21"/>
+                <path d="M16 27.4 A7 2 0 0 0 28 26"/>
+                <circle cx="12" cy="20" r="8"/>
+                <path d="M14 17 A3.5 3.5 0 1 0 14 23"/>
+            </svg>
+            <span>Sell Instantly</span>
+        </button>
+        <button type="button" id="dialog-buy-offer" class="dialog-action-button">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 4 H18 L24 10 V28 H8 Z M18 4.5 V10 H23.5"/>
+                <path d="M12 14 H20 M12 18 H20 M12 22 H20"/>
+            </svg>
+            <span>Create Buy Offer</span>
+        </button>
+        <button type="button" id="dialog-sell-offer" class="dialog-action-button">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 5 H15 L28 18 L18 28 L5 15 Z"/>
+                <circle cx="10" cy="10" r="2"/>
+            </svg>
+            <span>Create Sell Offer</span>
+        </button>
+    </div>
+    <div id="dialog-content" hidden></div>
+    <div class="dialog-top-offers">
+        <table>
+            <thead>
+                <tr class="dialog-top-offers-header">
+                    <th colspan="2">Top Buy Offers</th>
+                </tr>
+            </thead>
+            <tbody id="dialog-top-buy-offers"></tbody>
+        </table>
+        <table>
+            <thead>
+                <tr class="dialog-top-offers-header">
+                    <th colspan="2">Top Sell Offers</th>
+                </tr>
+            </thead>
+            <tbody id="dialog-top-sell-offers"></tbody>
+        </table>
+    </div>
+</dialog>

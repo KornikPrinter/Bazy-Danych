@@ -1,0 +1,247 @@
+/* Main dialog */
+#item-dialog {
+    --dialog-header-height: 32px;
+    --dialog-title-max-width: 450px;
+
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    width: fit-content;
+    margin: auto;
+    padding: 10px;
+    border: 1px solid var(--color-orange);
+    border-radius: var(--border-radius);
+    background: var(--color-bg);
+    color: var(--color-text);
+}
+#item-dialog::backdrop {
+    background: var(--color-black-70);
+}
+#item-dialog:focus-visible {
+    outline: 2px solid var(--color-orange);
+}
+
+/* Dialog buttons */
+#item-dialog button {
+    position: relative;
+    top: 0;
+    padding: 5px;
+    border: 1px solid var(--color-orange);
+    border-radius: var(--border-radius);
+    background-color: var(--color-transparent);
+    color: inherit;
+    user-select: none;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+#item-dialog button:hover {
+    background-color: var(--color-white-15);
+}
+#item-dialog button:active {
+    top: 1.5px;
+    transition-duration: 0s;
+}
+#item-dialog button:focus-visible {
+    outline: 2px solid var(--color-orange);
+    background-color: var(--color-white-15);
+    transition-duration: 0s;
+}
+
+/* Dialog header */
+.dialog-header {
+    display: flex;
+    align-items: center;
+    min-height: var(--dialog-header-height);
+    flex-shrink: 0;
+}
+#dialog-item-image {
+    width: var(--dialog-header-height);
+    height: var(--dialog-header-height);
+}
+#dialog-title {
+    display: flex;
+    align-items: center;
+    max-width: var(--dialog-title-max-width);
+    margin: 0;
+    padding-inline: 10px;
+    letter-spacing: 1.5px;
+    font-size: var(--font-size-large);
+}
+#dialog-close {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-self: flex-start;
+    height: var(--dialog-header-height);
+    aspect-ratio: 1;
+    margin-left: auto;
+    padding: 0;
+}
+#dialog-close:focus:not(:focus-visible) {
+    outline: none;
+}
+#dialog-close > svg {
+    fill: var(--color-orange);
+}
+
+/* User information */
+#dialog-user-info {
+    display: flex;
+    gap: 10px;
+}
+#dialog-user-info > div {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 8px 12px;
+    border: 1px solid var(--color-orange);
+    border-radius: var(--border-radius);
+    background: var(--color-black-70);
+}
+#dialog-user-info > div > div {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+#dialog-user-items {
+    color: var(--color-mc-gray);
+}
+#dialog-user-purse {
+    color: var(--color-mc-gold);
+}
+
+/* Dialog message */
+#dialog-message[data-type="success"] {
+    color: var(--color-mc-green);
+}
+#dialog-message[data-type="warning"] {
+    color: var(--color-mc-yellow);
+}
+
+/* Dialog actions */
+#dialog-actions {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 5px;
+}
+.dialog-action-button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.dialog-action-button svg {
+    width: 32px;
+    height: 32px;
+    stroke: var(--color-orange);
+}
+
+/* Top offers */
+.dialog-top-offers {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: start;
+    gap: 10px;
+    width: 100%;
+}
+.dialog-top-offers-header {
+    color: var(--color-orange);
+}
+.dialog-top-offers th {
+    padding: 5px;
+}
+.dialog-top-offers td {
+    width: 50%;
+}
+.dialog-top-offers-offer td:first-child {
+    color: var(--color-mc-gold);
+}
+.dialog-top-offers-offer td:last-child {
+    color: var(--color-mc-gray);
+}
+.dialog-top-offers-not-available {
+    margin-block: 20px;
+    color: var(--color-mc-red);
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Dialog content */
+.dialog-content-view {
+    display: flex;
+    flex-direction: column;
+}
+.dialog-content-separator {
+    position: relative;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+}
+.dialog-content-separator::after {
+    --separator-inset: 10%;
+
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: var(--separator-inset);
+    width: calc(100% - 2 * var(--separator-inset));
+    border-bottom: 1px solid var(--color-orange);
+}
+.dialog-content-return {
+    display: flex;
+    align-items: center;
+    align-self: flex-start;
+}
+.dialog-content-return svg {
+    width: 16px;
+    height: 16px;
+    fill: var(--color-orange);
+}
+.dialog-content-title {
+    margin: 0;
+    letter-spacing: 1px;
+    font-size: var(--font-size-base);
+}
+.dialog-content-title span {
+    color: var(--color-mc-gray);
+    font-weight: normal;
+}
+.dialog-content-view form {
+    display: contents;
+}
+
+/* Dialog content fields */
+.dialog-content-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 10px;
+}
+.dialog-content-fields input[type="number"] {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 5px 5px 5px 10px;
+    border: none;
+    border-radius: var(--border-radius);
+    background-color: var(--color-white-15);
+    color: rgba(255,255,255,0.7);
+    accent-color: var(--color-orange);
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+.dialog-content-fields input[type="number"]::-webkit-inner-spin-button,
+.dialog-content-fields input[type="number"]::-webkit-outer-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
+}
+.dialog-content-fields input[type="number"]:focus {
+    outline: 1px solid var(--color-orange);
+}
+
+/* Dialog content actions */
+.dialog-content-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 40%);
+    justify-content: space-evenly;
+}

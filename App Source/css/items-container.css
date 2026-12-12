@@ -1,0 +1,86 @@
+/* Items container */
+#items-container {
+    --item-img-size: 64px;
+
+    border: 1px solid var(--color-orange);
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+    justify-content: start;
+    align-content: start;
+    position: relative;
+    outline: none;
+}
+
+/* Empty state */
+#items-container > .no-items-found {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    font-size: 40px;
+    color: var(--color-mc-red);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+#items-container > .no-items-found img {
+    width: 128px;
+    height: 128px;
+}
+
+/* Item cards */
+.item-card {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    border: 1px solid var(--color-transparent);
+    padding: 10px;
+}
+
+.item-card:hover {
+    border-color: var(--color-orange);
+}
+
+/* Item image */
+.item-card-image {
+    width: var(--item-img-size);
+    height: var(--item-img-size);
+    margin: 5px;
+}
+
+/* Item name */
+.item-card-name {
+    text-align: center;
+    width: 100%;
+    margin: 0;
+    letter-spacing: 1px;
+    font-size: var(--font-size-base);
+    margin-bottom: auto;
+}
+
+/* Item statistics */
+.item-card-statistics {
+    text-align: left;
+    font-size: var(--font-size-small);
+    white-space: nowrap;
+}
+
+/* Statistics colors */
+.item-card-supply,
+.item-card-demand {
+    color: var(--color-mc-gold);
+}
+.item-card-buy-price {
+    color: var(--color-mc-green);
+}
+.item-card-sell-price {
+    color: var(--color-mc-red);
+}
+.item-card-na-value {
+    color: var(--color-mc-gray);
+}

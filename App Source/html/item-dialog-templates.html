@@ -1,0 +1,317 @@
+<template id="instant-buy-template">
+
+    <!-- Step 1: Form -->
+    <div class="dialog-content-view">
+
+        <div class="dialog-content-separator">
+            <button type="button" class="dialog-content-return">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <polygon points="9,3 8,2 2,8 8,14 9,13 4,8"/>
+                </svg>
+                Return
+            </button>
+        </div>
+
+        <div class="dialog-content-separator">
+            <h2 class="dialog-content-title">
+                instant Buy
+                <span>- Form</span>
+            </h2>
+        </div>
+
+        <form name="instant-buy">
+            <div class="dialog-content-fields dialog-content-separator">
+
+                <label for="quantity">Quantity:</label>
+
+                <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+
+            </div>
+
+            <div class="dialog-content-actions">
+                <button type="submit">Confirm</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Step 2: Preview -->
+    <div class="dialog-content-view" hidden>
+
+        <div class="dialog-content-separator">
+            <button type="button" class="dialog-content-return">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <polygon points="9,3 8,2 2,8 8,14 9,13 4,8"/>
+                </svg>
+                Return
+            </button>
+        </div>
+
+        <div class="dialog-content-separator">
+            <h2 class="dialog-content-title">
+                instant Buy
+                <span>- Preview</span>
+            </h2>
+        </div>
+
+        <div class="dialog-content-fields dialog-content-separator">
+
+            <span>Purchase quantity:</span>
+            <span id="total-quantity">0</span>
+
+            <span>Total cost:</span>
+            <span id="total-cost">0</span>
+
+            <span>Average price:</span>
+            <span id="average-price">0</span>
+
+        </div>
+
+        <div class="dialog-content-actions">
+            <button type="button" data-action="cancel-transaction">Cancel</button>
+            <button type="button" data-action="confirm-transaction">Confirm</button>
+        </div>
+
+    </div>
+
+</template>
+
+<template id="instant-sell-template">
+
+    <!-- Step 1: Form -->
+    <div class="dialog-content-view">
+
+        <div class="dialog-content-separator">
+            <button type="button" class="dialog-content-return">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <polygon points="9,3 8,2 2,8 8,14 9,13 4,8"/>
+                </svg>
+                Return
+            </button>
+        </div>
+
+        <div class="dialog-content-separator">
+            <h2 class="dialog-content-title">
+                Instant Sell
+                <span>- Form</span>
+            </h2>
+        </div>
+
+        <form name="instant-sell">
+            <div class="dialog-content-fields dialog-content-separator">
+
+                <label for="quantity">Quantity:</label>
+
+                <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+
+            </div>
+
+            <div class="dialog-content-actions">
+                <button type="submit">Confirm</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Step 2: Preview -->
+    <div class="dialog-content-view" hidden>
+
+        <div class="dialog-content-separator">
+            <button type="button" class="dialog-content-return">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <polygon points="9,3 8,2 2,8 8,14 9,13 4,8"/>
+                </svg>
+                Return
+            </button>
+        </div>
+
+        <div class="dialog-content-separator">
+            <h2 class="dialog-content-title">
+                Instant Sell
+                <span>- Preview</span>
+            </h2>
+        </div>
+
+        <div class="dialog-content-fields dialog-content-separator">
+
+            <span>Sale quantity:</span>
+            <span id="total-quantity">0</span>
+
+            <span>Total revenue:</span>
+            <span id="total-revenue">0</span>
+
+            <span>Average price:</span>
+            <span id="average-price">0</span>
+
+        </div>
+
+        <div class="dialog-content-actions">
+            <button type="button" data-action="cancel-transaction">Cancel</button>
+            <button type="button" data-action="confirm-transaction">Confirm</button>
+        </div>
+
+    </div>
+
+</template>
+
+
+<template id="buy-offer-template">
+
+    <!-- Step 1: Form -->
+    <div class="dialog-content-view">
+
+        <div class="dialog-content-separator">
+            <button type="button" class="dialog-content-return">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <polygon points="9,3 8,2 2,8 8,14 9,13 4,8"/>
+                </svg>
+                Return
+            </button>
+        </div>
+
+        <div class="dialog-content-separator">
+            <h2 class="dialog-content-title">
+                Buy Offer
+                <span>- Form</span>
+            </h2>
+        </div>
+
+        <form name="buy-offer">
+            <div class="dialog-content-fields dialog-content-separator">
+
+                <label for="quantity">Quantity:</label>
+
+                <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+
+                <label for="price">Price per each:</label>
+
+                <input type="number" id="price" name="price" min="1" value="1" required>
+
+            </div>
+
+            <div class="dialog-content-actions">
+                <button type="submit">Confirm</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Step 2: Preview -->
+    <div class="dialog-content-view" hidden>
+
+        <div class="dialog-content-separator">
+            <button type="button" class="dialog-content-return">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <polygon points="9,3 8,2 2,8 8,14 9,13 4,8"/>
+                </svg>
+                Return
+            </button>
+        </div>
+
+        <div class="dialog-content-separator">
+            <h2 class="dialog-content-title">
+                Buy Offer
+                <span>- Preview</span>
+            </h2>
+        </div>
+
+        <div class="dialog-content-fields dialog-content-separator">
+
+            <span>Purchase quantity:</span>
+            <span id="total-quantity">0</span>
+
+            <span>Price per each:</span>
+            <span id="price-per-each">0</span>
+
+            <span>Reserved coins:</span>
+            <span id="reserved-coins">0</span>
+
+        </div>
+
+        <div class="dialog-content-actions">
+            <button type="button" data-action="cancel-transaction">Cancel</button>
+            <button type="button" data-action="confirm-transaction">Confirm</button>
+        </div>
+
+    </div>
+
+</template>
+
+
+<template id="sell-offer-template">
+
+    <!-- Step 1: Form -->
+    <div class="dialog-content-view">
+
+        <div class="dialog-content-separator">
+            <button type="button" class="dialog-content-return">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <polygon points="9,3 8,2 2,8 8,14 9,13 4,8"/>
+                </svg>
+                Return
+            </button>
+        </div>
+
+        <div class="dialog-content-separator">
+            <h2 class="dialog-content-title">
+                Sell Offer
+                <span>- Form</span>
+            </h2>
+        </div>
+
+        <form name="sell-offer">
+            <div class="dialog-content-fields dialog-content-separator">
+
+                <label for="quantity">Quantity:</label>
+
+                <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+
+                <label for="price">Price per each:</label>
+
+                <input type="number" id="price" name="price" min="1" value="1" required>
+
+            </div>
+
+            <div class="dialog-content-actions">
+                <button type="submit">Confirm</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Step 2: Preview -->
+    <div class="dialog-content-view" hidden>
+
+        <div class="dialog-content-separator">
+            <button type="button" class="dialog-content-return">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <polygon points="9,3 8,2 2,8 8,14 9,13 4,8"/>
+                </svg>
+                Return
+            </button>
+        </div>
+
+        <div class="dialog-content-separator">
+            <h2 class="dialog-content-title">
+                Sell Offer
+                <span>- Preview</span>
+            </h2>
+        </div>
+
+        <div class="dialog-content-fields dialog-content-separator">
+
+            <span>Sale quantity:</span>
+            <span id="total-quantity">0</span>
+
+            <span>Price per each:</span>
+            <span id="price-per-each">0</span>
+
+            <span>Potential revenue:</span>
+            <span id="potential-revenue">0</span>
+
+        </div>
+
+        <div class="dialog-content-actions">
+            <button type="button" data-action="cancel-transaction">Cancel</button>
+            <button type="button" data-action="confirm-transaction">Confirm</button>
+        </div>
+
+    </div>
+
+</template>

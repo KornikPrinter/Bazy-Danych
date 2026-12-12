@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>bazar - history</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
+    <link href="/css/main.css" rel="stylesheet" />
+    <link href="/css/header.css" rel="stylesheet" />
+    <link href="/css/history.css" rel="stylesheet" />
+    <script src="/js/main.js" defer></script>
+    <script type="module" src="/js/search.js" defer></script>
+    <script type="module" src="/js/history.js" defer></script>
+</head>
+<body>
+    <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+        <filter id="mcglint">
+            <feImage href="/images/mcglint.gif" x="0" y="0" preserveAspectRatio="none" result="IMAGE"/>
+            <feBlend in="IMAGE" in2="SourceGraphic" mode="screen" result="BLEND"/>
+            <feComposite in="BLEND" in2="SourceGraphic" operator="in"/>
+        </filter>
+    </svg>
+
+    <header>
+        <nav class="flex-start">
+            <div><a href="/">Items</a></div>
+            <div><a href="/inventory.html">Inventory</a></div>
+        </nav>
+        <div class="search-wrapper">
+            <search class="navbar-search">
+                <input type="search" id="navbar-search" placeholder=" " value="" autocomplete="off" autocapitalize="off" spellcheck="false"/>
+                <span>Search</span>
+            </search>
+            <div class="suggestions-container hidden"></div>
+        </div>
+        <nav class="flex-end">
+            <div><a href="/history.html" aria-current="page">History</a></div>
+            <div><a href="/my_offers.html">My offers</a></div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="history-page" class="scroll">
+            <div class="history-heading">
+                <h2 id="history-player-name">Transaction history</h2>
+                <span id="history-summary">Loading history...</span>
+            </div>
+
+            <section class="history-filters" aria-label="History filters">
+                <label class="history-field history-item-field">
+                    <span>Item name</span>
+                    <input id="history-item" type="search" placeholder="Search item..." autocomplete="off"/>
+                </label>
+                <label class="history-field">
+                    <span>Transaction</span>
+                    <select id="history-type">
+                        <option value="ALL">All</option>
+                        <option value="INSTA_BUY">Insta buy</option>
+                        <option value="INSTA_SELL">Insta sell</option>
+                        <option value="BUY_OFFER">Buy offer</option>
+                        <option value="SELL_OFFER">Sell offer</option>
+                    </select>
+                </label>
+                <label class="history-field">
+                    <span>Other player</span>
+                    <input id="history-player" type="search" placeholder="Player name..." autocomplete="off"/>
+                </label>
+                <label class="history-field">
+                    <span>From</span>
+                    <input id="history-from" type="date"/>
+                </label>
+                <label class="history-field">
+                    <span>To</span>
+                    <input id="history-to" type="date"/>
+                </label>
+                <div class="history-filter-actions">
+                    <button id="history-reset" type="button">Reset filters</button>
+                </div>
+            </section>
+
+            <div class="history-toolbar">
+                <label class="history-group-toggle">
+                    <input id="history-grouped" type="checkbox"/>
+                    <span>Group by my offers</span>
+                </label>
+                <span id="history-page-info"></span>
+            </div>
+
+            <div id="history-content" class="history-content scroll" aria-live="polite">
+                <div class="history-message">Loading history...</div>
+            </div>
+
+            <nav class="history-pagination" aria-label="History pages">
+                <button id="history-first" type="button" aria-label="First page">«</button>
+                <button id="history-prev" type="button">Previous</button>
+                <span id="history-page-number">Page 1</span>
+                <button id="history-next" type="button">Next</button>
+                <button id="history-last" type="button" aria-label="Last page">»</button>
+            </nav>
+        </section>
+    </main>
+</body>
+</html>

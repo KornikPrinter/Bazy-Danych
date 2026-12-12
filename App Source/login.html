@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Login | bazar</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+    <link href="/css/main.css" rel="stylesheet">
+    <link href="/css/login.css" rel="stylesheet">
+    <script type="module" src="/js/login.js"></script>
+</head>
+<body>
+    <main class="login-page">
+        <section class="login-card" aria-labelledby="login-title">
+            <a class="brand" href="/" aria-label="Back to bazar">
+                <img class="brand-icon" src="/images/favicon.ico" alt="">
+                <span class="brand-name">bazar</span>
+            </a>
+
+            <div class="login-heading">
+                <h1 id="login-title">Log in</h1>
+                <p id="login-description">Sign in to continue to your marketplace account.</p>
+            </div>
+
+            <form class="login-form" id="login-form">
+                <label for="username">Username</label>
+                <div class="input-wrap">
+                    <input id="username" name="username" type="text"
+                           placeholder="Enter your username" autocomplete="username" required>
+                </div>
+
+                <label for="password">Password</label>
+                <div class="input-wrap">
+                    <input id="password" name="password" type="password"
+                           placeholder="Enter your password" autocomplete="current-password" required>
+                    <button class="password-toggle" id="password-toggle" type="button"
+                            aria-label="Show password" aria-pressed="false">SHOW</button>
+                </div>
+
+                <button class="login-button" id="login-submit" type="submit">LOG IN</button>
+                <p class="form-message" id="form-message" role="status" aria-live="polite" hidden></p>
+            </form>
+
+            <section class="logged-in-panel" id="logged-in-panel" hidden aria-live="polite">
+                <p class="logged-in-label">You are logged in as</p>
+                <p class="logged-in-name" id="logged-in-name"></p>
+                <button class="login-button logout-button" id="logout-button" type="button">LOG OUT</button>
+                <p class="form-message" id="logout-message" role="status" aria-live="polite" hidden></p>
+            </section>
+
+            <div class="login-footer">
+                <a href="/">Back to bazar</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

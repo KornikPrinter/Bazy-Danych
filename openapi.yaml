@@ -1,0 +1,577 @@
+openapi: 3.0.3
+info:
+  title: bazar API
+  version: 1.0.0
+  description: API lokalnej aplikacji bazar. Sesja użytkownika jest utrzymywana przez cookie PHPSESSID.
+servers:
+  - url: http://localhost
+    description: Lokalny serwer WWW
+tags:
+  - name: Catalog
+  - name: Authentication
+  - name: Player
+  - name: Trading
+  - name: History
+paths:
+  /php/get_tags.php:
+    get:
+      tags: [Catalog]
+      summary: Pobiera tagi katalogu
+      responses:
+        '200':
+          description: Lista tagów
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  additionalProperties: true
+  /php/get_items.php:
+    post:
+      tags: [Catalog]
+      summary: Obsługuje zapytania katalogowe
+      description: Należy przekazać dokładnie jeden z parametrów id, filters, suggestions lub search.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - type: object
+                  required: [filters]
+                  properties:
+                    filters:
+                      type: object
+                      additionalProperties: true
+                - type: object
+                  required: [id]
+                  properties:
+                    id:
+                      type: integer
+                      minimum: 1
+                - type: object
+                  required: [suggestions]
+                  properties:
+                    suggestions:
+                      type: string
+                - type: object
+                  required: [search]
+                  properties:
+                    search:
+                      type: string
+      responses:
+        '200':
+          description: Wynik zapytania katalogowego
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                  - type: object
+                    additionalProperties: true
+        '400':
+          description: Niepoprawne dane żądania
+  /php/get_top_offers.php:
+    post:
+      tags: [Trading]
+      summary: Pobiera dziesięć najlepszych ofert BUY i SELL dla przedmiotu
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [item_id]
+              properties:
+                item_id:
+                  type: integer
+                  minimum: 1
+      responses:
+        '200':
+          description: Oferty pogrupowane według typu
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  buy:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PriceLevel'
+                  sell:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PriceLevel'
+        '400':
+          description: Niepoprawny identyfikator przedmiotu
+  /php/player_auth.php:
+    post:
+      tags: [Authentication]
+      summary: Loguje gracza
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, password]
+              properties:
+                name:
+                  type: string
+                  maxLength: 20
+                  pattern: '^[a-zA-Z0-9_]+( [a-zA-Z0-9_]+)*$'
+                password:
+                  type: string
+                  format: password
+      responses:
+        '200':
+          description: Wynik logowania
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActionResult'
+        '400':
+          description: Niepoprawna nazwa lub dane logowania
+        '500':
+          description: Błąd serwera
+  /php/player_session.php:
+    post:
+      tags: [Authentication]
+      summary: Wykonuje operację na sesji
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - type: object
+                  required: [action]
+                  properties:
+                    action:
+                      type: string
+                      enum: [check, getSession, getCsrfToken]
+                - type: object
+                  required: [action, csrf_token]
+                  properties:
+                    action:
+                      type: string
+                      enum: [logout]
+                    csrf_token:
+                      type: string
+      responses:
+        '200':
+          description: Wynik operacji sesji
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - type: boolean
+                  - type: string
+                  - type: object
+                    additionalProperties: true
+        '400':
+          description: Niepoprawna akcja lub dane
+        '401':
+          description: Brak zalogowanej sesji
+        '403':
+          description: Niepoprawny token CSRF
+  /php/get_user_data.php:
+    post:
+      tags: [Player]
+      summary: Pobiera saldo lub dane ekwipunku zalogowanego gracza
+      security:
+        - phpSession: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action]
+              properties:
+                action:
+                  type: string
+                  enum: [get_purse, get_items, get_inventory]
+                item_id:
+                  type: integer
+                  minimum: 1
+                  nullable: true
+      responses:
+        '200':
+          description: Dane gracza
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  data: {}
+        '400':
+          description: Niepoprawne dane lub akcja
+        '401':
+          description: Brak zalogowanej sesji
+  /php/buy_offer_preview.php:
+    post:
+      tags: [Trading]
+      summary: Przygotowuje podgląd oferty kupna
+      security:
+        - phpSession: []
+      requestBody:
+        $ref: '#/components/requestBodies/OfferPreview'
+      responses:
+        '200':
+          description: Podgląd i token CSRF
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  total_quantity: { type: integer }
+                  price: { type: integer }
+                  reserved_coins: { type: integer }
+                  coins: { type: integer }
+                  can_afford: { type: boolean }
+                  csrf_token: { type: string }
+        '400':
+          description: Niepoprawne parametry
+        '401':
+          description: Brak zalogowanej sesji
+        '500':
+          description: Błąd serwera
+  /php/buy_offer_confirm.php:
+    post:
+      tags: [Trading]
+      summary: Potwierdza przygotowaną ofertę kupna
+      security:
+        - phpSession: []
+      requestBody:
+        $ref: '#/components/requestBodies/CsrfForm'
+      responses:
+        '200':
+          description: Oferta utworzona
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActionResult'
+        '400':
+          description: Brak poprawnego planu lub błąd operacji
+        '401':
+          description: Brak zalogowanej sesji
+        '403':
+          description: Niepoprawny token CSRF
+  /php/sell_offer_preview.php:
+    post:
+      tags: [Trading]
+      summary: Przygotowuje podgląd oferty sprzedaży
+      security:
+        - phpSession: []
+      requestBody:
+        $ref: '#/components/requestBodies/OfferPreview'
+      responses:
+        '200':
+          description: Podgląd i token CSRF
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  total_quantity: { type: integer }
+                  price: { type: integer }
+                  potential_revenue: { type: integer }
+                  inventory_amount: { type: integer }
+                  csrf_token: { type: string }
+        '400':
+          description: Niepoprawne parametry lub niewystarczający ekwipunek
+        '401':
+          description: Brak zalogowanej sesji
+  /php/sell_offer_confirm.php:
+    post:
+      tags: [Trading]
+      summary: Potwierdza przygotowaną ofertę sprzedaży
+      security:
+        - phpSession: []
+      requestBody:
+        $ref: '#/components/requestBodies/CsrfForm'
+      responses:
+        '200':
+          description: Oferta utworzona
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActionResult'
+        '400':
+          description: Brak poprawnego planu lub błąd operacji
+        '401':
+          description: Brak zalogowanej sesji
+        '403':
+          description: Niepoprawny token CSRF
+  /php/instant_buy_preview.php:
+    post:
+      tags: [Trading]
+      summary: Oblicza plan Instant Buy
+      security:
+        - phpSession: []
+      requestBody:
+        $ref: '#/components/requestBodies/InstantPreview'
+      responses:
+        '200':
+          description: Plan zakupu i token CSRF
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  total_quantity: { type: integer }
+                  total_cost: { type: integer }
+                  average_price: { type: number }
+                  coins: { type: integer }
+                  can_afford: { type: boolean }
+                  csrf_token: { type: string }
+        '400':
+          description: Niepoprawne parametry
+        '401':
+          description: Brak zalogowanej sesji
+  /php/instant_buy_confirm.php:
+    post:
+      tags: [Trading]
+      summary: Wykonuje przygotowany plan Instant Buy
+      security:
+        - phpSession: []
+      requestBody:
+        $ref: '#/components/requestBodies/CsrfForm'
+      responses:
+        '200':
+          description: Zakup wykonany
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActionResult'
+        '400':
+          description: Brak planu lub błąd operacji
+        '401':
+          description: Brak zalogowanej sesji
+        '403':
+          description: Niepoprawny token CSRF
+  /php/instant_sell_preview.php:
+    post:
+      tags: [Trading]
+      summary: Oblicza plan Instant Sell
+      security:
+        - phpSession: []
+      requestBody:
+        $ref: '#/components/requestBodies/InstantPreview'
+      responses:
+        '200':
+          description: Plan sprzedaży i token CSRF
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success: { type: boolean }
+                  total_quantity: { type: integer }
+                  total_revenue: { type: integer }
+                  average_price: { type: number }
+                  inventory_amount: { type: integer }
+                  csrf_token: { type: string }
+        '400':
+          description: Niepoprawne parametry lub niewystarczający ekwipunek
+        '401':
+          description: Brak zalogowanej sesji
+  /php/instant_sell_confirm.php:
+    post:
+      tags: [Trading]
+      summary: Wykonuje przygotowany plan Instant Sell
+      security:
+        - phpSession: []
+      requestBody:
+        $ref: '#/components/requestBodies/CsrfForm'
+      responses:
+        '200':
+          description: Sprzedaż wykonana
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActionResult'
+        '400':
+          description: Brak planu lub błąd operacji
+        '401':
+          description: Brak zalogowanej sesji
+        '403':
+          description: Niepoprawny token CSRF
+  /php/offers.php:
+    post:
+      tags: [Trading]
+      summary: Pobiera i obsługuje oferty zalogowanego gracza
+      description: Akcje cancelOffer i claimOffer są wykonywane dla oferty należącej do zalogowanego gracza. Endpoint nie wywołuje require_csrf.php.
+      security:
+        - phpSession: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - type: object
+                  required: [action]
+                  properties:
+                    action:
+                      type: string
+                      enum: [getOffers]
+                - type: object
+                  required: [action, offer_id]
+                  properties:
+                    action:
+                      type: string
+                      enum: [getOfferVendors, cancelOffer, claimOffer]
+                    offer_id:
+                      type: integer
+                      minimum: 1
+      responses:
+        '200':
+          description: Wynik operacji
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+                  - type: object
+                    additionalProperties: true
+        '400':
+          description: Niepoprawna akcja lub identyfikator
+        '401':
+          description: Brak zalogowanej sesji
+        '500':
+          description: Błąd serwera
+  /php/history.php:
+    post:
+      tags: [History]
+      summary: Pobiera historię transakcji gracza
+      security:
+        - phpSession: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                item:
+                  type: string
+                type:
+                  type: string
+                  enum: [ALL, INSTA_BUY, INSTA_SELL, BUY_OFFER, SELL_OFFER]
+                  default: ALL
+                player:
+                  type: string
+                date_from:
+                  type: string
+                  format: date
+                date_to:
+                  type: string
+                  format: date
+                page:
+                  type: integer
+                  minimum: 1
+                  default: 1
+                grouped:
+                  type: boolean
+                  default: false
+      responses:
+        '200':
+          description: Historia w postaci listy lub grup ofert
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: true
+        '400':
+          description: Niepoprawny filtr lub numer strony
+        '401':
+          description: Brak zalogowanej sesji
+components:
+  securitySchemes:
+    phpSession:
+      type: apiKey
+      in: cookie
+      name: PHPSESSID
+  requestBodies:
+    OfferPreview:
+      required: true
+      content:
+        application/x-www-form-urlencoded:
+          schema:
+            type: object
+            required: [item_id, quantity, price]
+            properties:
+              item_id: { type: integer, minimum: 1 }
+              quantity: { type: integer, minimum: 1 }
+              price: { type: integer, minimum: 1 }
+        multipart/form-data:
+          schema:
+            type: object
+            required: [item_id, quantity, price]
+            properties:
+              item_id: { type: integer, minimum: 1 }
+              quantity: { type: integer, minimum: 1 }
+              price: { type: integer, minimum: 1 }
+    InstantPreview:
+      required: true
+      content:
+        application/x-www-form-urlencoded:
+          schema:
+            type: object
+            required: [item_id, quantity]
+            properties:
+              item_id: { type: integer, minimum: 1 }
+              quantity: { type: integer, minimum: 1 }
+        multipart/form-data:
+          schema:
+            type: object
+            required: [item_id, quantity]
+            properties:
+              item_id: { type: integer, minimum: 1 }
+              quantity: { type: integer, minimum: 1 }
+    CsrfForm:
+      required: true
+      content:
+        application/x-www-form-urlencoded:
+          schema:
+            type: object
+            required: [csrf_token]
+            properties:
+              csrf_token: { type: string }
+        multipart/form-data:
+          schema:
+            type: object
+            required: [csrf_token]
+            properties:
+              csrf_token: { type: string }
+  schemas:
+    PriceLevel:
+      type: object
+      properties:
+        price:
+          type: integer
+        amount:
+          type: integer
+    ActionResult:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+        type:
+          type: string

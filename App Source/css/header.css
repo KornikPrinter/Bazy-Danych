@@ -1,0 +1,176 @@
+/* Header */
+header {
+    --header-padding-x: 5px;
+    --header-padding-y: 13px;
+    --navbar-search-width: 0.8; /* 1 = 100%, 0 = 0%*/
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: inline-flex;
+    width: 100%;
+    height: var(--header-height);
+    z-index: 100;
+}
+
+/* Layout */
+header > nav,
+header > div {
+    display: flex;
+    align-items: stretch;
+    box-sizing: border-box;
+    padding: var(--header-padding-y) var(--header-padding-x);
+    flex: 1 1 0;
+}
+
+/* Navigation */
+nav > div + div {
+    border-left: 1px solid rgba(255, 255, 255, 0.5);
+}
+nav > div > a {
+    display: flex;
+    align-items: center;
+    height: 100%;
+    box-sizing: border-box;
+    padding-inline: 12px;
+    margin-inline: 18px;
+    transition: var(--transition-fast);
+    text-decoration: none;
+    color: inherit;
+    border-radius: var(--border-radius);
+    user-select: none;
+}
+nav > div > a:hover {
+    background-color: var(--color-white-15);
+}
+nav > div > a:active {
+    transition-duration: 0s;
+    background-color: rgba(255,255,255,0.275);
+}
+nav > div > a:focus-visible {
+    transition-duration: 0s;
+    outline: 1px solid var(--color-orange);
+    outline-offset: -1px;
+}
+
+/* Search */
+.navbar-search {
+    transition: var(--transition-fast);
+    background-color: var(--color-white-15);
+    width: calc(100% * var(--navbar-search-width));
+    height: 100%;
+    margin: 0 auto;
+    border-radius: var(--border-radius);
+    position: relative;
+    overflow: hidden
+}
+.navbar-search > input[type="search"] {
+    border: none;
+    outline: none;
+    background-color: var(--color-transparent);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    font-size: var(--font-size-base);
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+}
+.navbar-search > span {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.5);
+    pointer-events: none;
+    user-select: none;
+}
+.navbar-search > input[type="search"]:not(:placeholder-shown) + span {
+    display: none;
+}
+
+/* Search animation */
+.navbar-search::before,
+.navbar-search::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    width: 50%;
+    height: 2px;
+    transition: 0.5s ease;
+}
+.navbar-search::before {
+    background: linear-gradient(to right, var(--color-transparent) 50%, var(--color-orange) 50%) left;
+    background-size: 200%;
+}
+.navbar-search::after {
+    background: linear-gradient(to left, var(--color-transparent) 50%, var(--color-orange) 50%) right;
+    background-size: 200%;
+    left: 50%;
+}
+.navbar-search:focus-within::before {
+    background-position: right;
+}
+.navbar-search:focus-within::after {
+    background-position: left;
+}
+.navbar-search:hover {
+    box-shadow: 0px 0px 5px 1px black;
+}
+
+/* Search suggestions */
+.search-wrapper {
+    --content-width: calc(100% - 2 * var(--header-padding-x));
+
+    position: relative;
+}
+.suggestions-container {
+    --suggestion-img-size: 24px;
+
+    position: absolute;
+    top: calc(100% - var(--header-padding-y));
+    left: calc(var(--header-padding-x) + var(--content-width) * (1 - var(--navbar-search-width)) / 2);
+    width: calc(var(--content-width) * var(--navbar-search-width));
+    z-index: 101;
+
+    background-color: var(--color-bg);
+    border: 0.5px solid var(--color-orange);
+    border-radius: var(--border-radius);
+    box-sizing: border-box;
+    overflow: hidden;
+
+    font-size: var(--font-size-small);
+}
+.suggestions-container.hidden {
+    display: none;
+}
+.suggestions {
+    display: flex;
+    flex-direction: column;
+    user-select: none;
+}
+.suggestion {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+.suggestion:hover,
+.suggestion.active {
+    background-color: var(--color-white-15);
+}
+.suggestion img {
+    width: var(--suggestion-img-size);
+    height: var(--suggestion-img-size);
+}
+
+/* Utility classes */
+.flex-start {
+    display: flex;
+    justify-content: flex-start;
+}
+.flex-end {
+    display: flex;
+    justify-content: flex-end;
+}

@@ -1,0 +1,191 @@
+/* Main panel */
+.filters-panel {
+    --filters-spacing: 15px;
+    --filter-expand-button-size: 25px;
+
+    display: flex;
+    flex-direction: column;
+    width: 20%;
+    min-width: max-content;
+    box-sizing: border-box;
+    padding-inline: 10px;
+    border: 1px solid var(--color-orange);
+    flex-shrink: 0;
+}
+.filters-panel > div {
+    padding-block: var(--filters-spacing);
+}
+.filters-panel > div:has( + div) {
+    position: relative;
+}
+.filters-panel > div:has( + div)::after {
+    --separator-inset: 10%;
+
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: var(--separator-inset);
+    width: calc(100% - 2 * var(--separator-inset));
+    border-bottom: 1px solid var(--color-orange);
+}
+
+/* Headers */
+.filters-header > h2,
+.filter-group > h3 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 0;
+    font-weight: normal;
+    letter-spacing: 1.5px;
+}
+.filters-header > h2 {
+    font-size: var(--font-size-large);
+}
+
+/* Action buttons */
+.filters-actions {
+    display: flex;
+    justify-content: space-evenly;
+}
+.filters-actions > input[type="button"] {
+    position: relative;
+    top: 0;
+    width: 40%;
+    padding: 5px 0;
+    border: 1px solid var(--color-orange);
+    border-radius: var(--border-radius);
+    background-color: var(--color-transparent);
+    color: inherit;
+    transition: var(--transition-fast);
+}
+.filters-actions > input[type="button"]:hover {
+    background-color: var(--color-white-15);
+}
+.filters-actions > input[type="button"]:active {
+    top: 1.5px;
+    transition-duration: 0s;
+}
+.filters-panel:focus-visible,
+.filter-option:focus-visible,
+.filter-expand:focus-visible,
+.filters-actions > input[type="button"]:focus-visible {
+    outline: 2px solid var(--color-orange);
+    background-color: var(--color-white-15);
+    transition-duration: 0s;
+}
+
+/* Filters content */
+.filters-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: var(--font-size-small);
+}
+
+/* Filter group */
+.filter-group h3 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 0;
+    font-weight: normal;
+    letter-spacing: 1.5px;
+}
+.filter-group > ul:first-of-type {
+    margin-block: var(--filters-spacing);
+}
+.filter-group:last-child > ul:first-of-type {
+    margin-block-end: 0;
+}
+.filter-group ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.filter-group ul ul {
+    padding-left: 25px;
+}
+.filter-group li {
+    margin-top: 4px;
+}
+.filter-group > ul > li:first-child {
+    margin: 0;
+}
+.filter-group li > ul.collapsed {
+    visibility: hidden;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* Filter option */
+.filter-option {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    padding: 5px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: var(--border-radius);
+    user-select: none;
+    transition: var(--transition-fast);
+}
+.filter-option input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+}
+.filter-option::after {
+    content: attr(data-text);
+    display: block;
+    height: 0;
+    font-weight: bold;
+    visibility: hidden;
+    white-space: nowrap;
+}
+.filter-option:hover {
+    background-color: var(--color-white-15);
+}
+.filter-option:has(input[type="checkbox"]:checked) {
+    color: attr(data-color type(<color>), var(--color-orange));
+    border-color: attr(data-color type(<color>), var(--color-orange));
+    font-weight: bold;
+}
+.filter-option:has(input[type="checkbox"]:active) {
+    transition-duration: 0s;
+    position: relative;
+    top: 1px;
+}
+.filter-option:has(input[type="checkbox"]:focus-visible) {
+    transition-duration: 0s;
+    outline: 1px solid var(--color-orange);
+    outline-offset: -1px;
+    background-color: var(--color-white-15);
+}
+
+/* Filter expand */
+.filter-expand {
+    vertical-align: center;
+    width: var(--filter-expand-button-size);
+    height: var(--filter-expand-button-size);
+    padding: 0;
+    background: var(--color-transparent);
+    border: 0;
+    border-radius: var(--border-radius);
+}
+.filter-expand svg {
+    fill: var(--color-orange);
+    transition: transform var(--transition-fast);
+}
+.filter-expand[aria-expanded="true"] svg {
+    transform: rotate(90deg);
+}
+
+/* Group styles */
+.filter-option,
+.filter-option *,
+.filter-expand,
+.filters-actions > input[type="button"] {
+    cursor: pointer;
+}

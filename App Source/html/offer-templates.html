@@ -1,0 +1,174 @@
+<template id="buy-offer-template">
+    <div class="offer-tile">
+        <div class="offer-header">
+            <img data-id="image" src="" alt="">
+
+            <div class="offer-info">
+                <span class="offer-item-name" data-id="name"></span>
+                <span class="offer-type-buy">BUY</span>
+
+                <span>
+                    Status: <span class="offer-status" data-id="status" data-status=""></span>
+                </span>
+
+                <span>
+                    <span class="offer-coins-label" data-id="price"></span> coins / item
+                </span>
+            </div>
+        </div>
+
+        <div class="offer-progress-info">
+            <div class="offer-progress-filled">
+                <span class="offer-misc-label">Filled / Amount</span>
+                <span data-id="filled"></span>
+            </div>
+
+            <div class="offer-progress-unclaimed">
+                <span class="offer-misc-label">Unclaimed items</span>
+                <span data-id="unclaimed"></span>
+            </div>
+        </div>
+
+        <div class="offer-progress-bar" data-id="progress" data-value="0" data-max="0"></div>
+
+        <div class="offer-misc-label">
+            Created: <span data-id="created-at"></span>
+        </div>
+
+        <div class="offer-actions">
+            <input type="button" data-id="cancel-offer" value="Cancel">
+            <input type="button" data-id="claim-offer" value="Claim">
+        </div>
+    </div>
+</template>
+
+
+<template id="sell-offer-template">
+    <div class="offer-tile">
+        <div class="offer-header">
+            <img data-id="image" src="" alt="">
+
+            <div class="offer-info">
+                <span class="offer-item-name" data-id="name"></span>
+                <span class="offer-type-sell">SELL</span>
+
+                <span>
+                    Status: <span class="offer-status" data-id="status" data-status=""></span>
+                </span>
+
+                <span>
+                    <span class="offer-coins-label" data-id="price"></span> coins / item
+                </span>
+            </div>
+        </div>
+
+        <div class="offer-progress-info">
+            <div class="offer-progress-filled">
+                <span class="offer-misc-label">Filled / Amount</span>
+                <span data-id="filled"></span>
+            </div>
+
+            <div class="offer-progress-unclaimed">
+                <span class="offer-misc-label">Unclaimed coins</span>
+                <span>
+                    <span class="offer-coins-label" data-id="unclaimed"></span> coins
+                </span>
+            </div>
+        </div>
+
+        <div class="offer-progress-bar" data-id="progress" data-value="0" data-max="0"></div>
+
+        <div class="offer-misc-label">
+            Created: <span data-id="created-at"></span>
+        </div>
+
+        <div class="offer-actions">
+            <input type="button" data-id="cancel-offer" value="Cancel">
+            <input type="button" data-id="claim-offer" value="Claim">
+        </div>
+    </div>
+</template>
+
+
+<template id="offer-tooltip-template">
+    <div class="offer-tooltip">
+        <div class="offer-tooltip-header">
+            <span data-id="name"></span>
+            <span data-id="type"></span>
+        </div>
+
+        <div data-id="market">
+            <span class="offer-tooltip-market-status" data-id="market-status"></span>
+
+            <div class="offer-tooltip-market-info" data-id="market-info" hidden>
+                <div>
+                    <span>Best Price:</span>
+                    <span>
+                        <span class="offer-coins-label" data-id="best-price"></span> Coins/item
+                    </span>
+                </div>
+
+                <div>
+                    <span>Better Offers:</span>
+                    <span data-id="better-offers"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="offer-tooltip-info">
+            <div>
+                <span>Amount:</span>
+                <span data-id="amount"></span>
+            </div>
+
+            <div>
+                <span>Filled:</span>
+                <span data-id="filled"></span>
+            </div>
+
+            <div data-id="unclaimed">
+                <span data-id="unclaimed-label"></span>
+                <span>
+                    <span data-id="unclaimed-amount"></span>
+                    <span data-id="unclaimed-coins"></span>
+                </span>
+            </div>
+
+            <div>
+                <span>Price / item:</span>
+                <span>
+                    <span class="offer-coins-label" data-id="price">0</span> Coins
+                </span>
+            </div>
+        </div>
+
+        <div class="offer-tooltip-vendors">
+            <span class="offer-tooltip-title">Vendors:</span>
+
+            <div data-id="vendors"></div>
+
+            <span data-id="others" hidden></span>
+        </div>
+    </div>
+</template>
+
+
+<template id="offer-tooltip-vendor-template">
+    <div class="offer-tooltip-vendor">
+        <span data-id="player"></span>
+        <span data-id="time"></span>
+    </div>
+</template>
+
+<template id="offer-confirm-dialog-template">
+    <dialog class="offer-confirm-dialog">
+        <span data-id="message"></span>
+
+        <div data-id="countdown"></div>
+
+        <div class="offer-confirm-actions">
+            <input type="button" data-id="dialog-cancel" value="Cancel">
+            <input type="button" data-id="dialog-confirm" value="Confirm">
+        </div>
+    </dialog>
+</template>

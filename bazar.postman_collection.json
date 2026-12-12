@@ -1,0 +1,724 @@
+{
+  "info": {
+    "name": "bazar — Etap 3",
+    "description": "Żądania demonstracyjne API aplikacji bazar. Kolekcja korzysta z cookie PHPSESSID zapisywanego przez Postmana. Token CSRF z podglądu operacji jest zapisywany jako zmienna csrfToken.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost"
+    },
+    {
+      "key": "csrfToken",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Katalog",
+      "item": [
+        {
+          "name": "Pobierz tagi",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/php/get_tags.php"
+          }
+        },
+        {
+          "name": "Pobierz katalog",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/php/get_items.php",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"filters\": {}}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Wyszukaj przedmiot",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/php/get_items.php",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"search\": \"diamond\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Sugestie",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/php/get_items.php",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"suggestions\": \"dia\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Statystyki przedmiotu",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/php/get_items.php",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"id\": 1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Najlepsze oferty",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/php/get_top_offers.php",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"item_id\": 1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sesja",
+      "item": [
+        {
+          "name": "Zaloguj",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/php/player_auth.php",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"TestPlayer\", \"password\": \"TwojeHasloTestowe\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Sprawdź sesję",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/php/player_session.php",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"action\": \"check\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Pobierz dane sesji",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/php/player_session.php",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"action\": \"getSession\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Pobierz token CSRF",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/php/player_session.php",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"action\": \"getCsrfToken\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dane gracza",
+      "item": [
+        {
+          "name": "Pobierz saldo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/php/get_user_data.php",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"action\": \"get_purse\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Pobierz ilość przedmiotu",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/php/get_user_data.php",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"action\": \"get_items\", \"item_id\": 1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Pobierz ekwipunek",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/php/get_user_data.php",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"action\": \"get_inventory\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Operacje handlowe",
+      "item": [
+        {
+          "name": "Podgląd BUY",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/php/buy_offer_preview.php",
+            "description": "Żądanie wymaga aktywnej sesji. Ustaw parametry zgodnie z danymi testowymi.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "item_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "quantity",
+                  "value": "2",
+                  "type": "text"
+                },
+                {
+                  "key": "price",
+                  "value": "10",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) { const data = pm.response.json(); if (data.csrf_token) pm.collectionVariables.set('csrfToken', data.csrf_token); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Podgląd SELL",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/php/sell_offer_preview.php",
+            "description": "Żądanie wymaga aktywnej sesji. Ustaw parametry zgodnie z danymi testowymi.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "item_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "quantity",
+                  "value": "2",
+                  "type": "text"
+                },
+                {
+                  "key": "price",
+                  "value": "10",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) { const data = pm.response.json(); if (data.csrf_token) pm.collectionVariables.set('csrfToken', data.csrf_token); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Podgląd Instant Buy",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/php/instant_buy_preview.php",
+            "description": "Żądanie wymaga aktywnej sesji. Ustaw parametry zgodnie z danymi testowymi.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "item_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "quantity",
+                  "value": "2",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) { const data = pm.response.json(); if (data.csrf_token) pm.collectionVariables.set('csrfToken', data.csrf_token); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Podgląd Instant Sell",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/php/instant_sell_preview.php",
+            "description": "Żądanie wymaga aktywnej sesji. Ustaw parametry zgodnie z danymi testowymi.",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "item_id",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "quantity",
+                  "value": "2",
+                  "type": "text"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) { const data = pm.response.json(); if (data.csrf_token) pm.collectionVariables.set('csrfToken', data.csrf_token); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Potwierdź BUY",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/php/buy_offer_confirm.php",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "csrf_token",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Potwierdź SELL",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/php/sell_offer_confirm.php",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "csrf_token",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Potwierdź Instant Buy",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/php/instant_buy_confirm.php",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "csrf_token",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Potwierdź Instant Sell",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/php/instant_sell_confirm.php",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "csrf_token",
+                  "value": "{{csrfToken}}",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Oferty gracza",
+      "item": [
+        {
+          "name": "Pobierz własne oferty",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/php/offers.php",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"action\": \"getOffers\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Pobierz kontrahentów oferty",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/php/offers.php",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"action\": \"getOfferVendors\", \"offer_id\": 1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Anuluj ofertę",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/php/offers.php",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"action\": \"cancelOffer\", \"offer_id\": 1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Odbierz zrealizowaną ofertę",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/php/offers.php",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"action\": \"claimOffer\", \"offer_id\": 1}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Historia",
+      "item": [
+        {
+          "name": "Historia — lista",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/php/history.php",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"page\": 1, \"type\": \"ALL\", \"grouped\": false}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Historia — grupowanie",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/php/history.php",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"page\": 1, \"type\": \"ALL\", \"grouped\": true}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Historia — filtr",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/php/history.php",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"page\": 1, \"type\": \"INSTA_BUY\", \"item\": \"diamond\", \"date_from\": \"2026-01-01\", \"date_to\": \"2026-12-31\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Zakończenie sesji",
+      "item": [
+        {
+          "name": "Wyloguj",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/php/player_session.php",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"action\": \"logout\", \"csrf_token\": \"{{csrfToken}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

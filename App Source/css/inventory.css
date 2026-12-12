@@ -1,0 +1,212 @@
+/* Main */
+main {
+    flex-direction: column;
+}
+
+/* Inventory header */
+.inventory-header {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--color-orange);
+}
+
+/* Inventory title */
+#inventory-player-name {
+    margin: 10px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+    font-size: var(--font-size-large);
+}
+
+/* Inventory stats */
+.inventory-stats {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+}
+.inventory-stats > div {
+    padding: 8px 12px;
+    background-color: var(--color-black-70);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--color-orange);
+}
+
+/* Inventory info */
+.inventory-info-row {
+    display: flex;
+    gap: 5px;
+}
+.stats-label {
+    color: var(--color-mc-gray);
+}
+.inventory-purse-info {
+    display: flex;
+    flex-direction: column;
+}
+.inventory-items-info {
+    display: flex;
+    align-items: center;
+    font-size: var(--font-size-large);
+}
+#inventory-purse {
+    color: var(--color-mc-gold);
+}
+
+/* Inventory controls */
+.inventory-controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 10px;
+    font-size: var(--font-size-small);
+}
+#inventory-search,
+#inventory-sort {
+    width: 200px;
+    padding: 5px 10px;
+    border: 1px solid var(--color-orange);
+    border-radius: var(--border-radius);
+    background-color: var(--color-transparent);
+    color: var(--color-text);
+    font-size: inherit;
+}
+#inventory-hide-empty {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    border: 1px solid var(--color-orange);
+    border-radius: var(--border-radius);
+    background-color: var(--color-transparent);
+    cursor: pointer;
+    vertical-align: middle;
+}
+#inventory-hide-empty:checked {
+    background-color: var(--color-orange);
+    box-shadow: inset 0 0 0 3px var(--color-bg);
+}
+.inventory-controls label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--color-text);
+    font-size: inherit;
+    user-select: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+#inventory-hide-empty:focus-visible,
+#inventory-search:focus,
+#inventory-sort:focus {
+    outline: 2px solid var(--color-orange);
+}
+
+/* Items container */
+#items-container {
+    --inventory-item-size: 64px;
+    --inventory-item-img-size: 32px;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--inventory-item-size), 1fr));
+    flex: 1;
+    gap: 5px;
+    justify-content: start;
+    align-content: start;
+    padding: 5px;
+    border: 1px solid var(--color-orange);
+    overscroll-behavior-x: none;
+    outline: none;
+    position: relative;
+}
+
+/* Inventory message */
+#items-container > .inventory-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    font-size: 40px;
+    color: var(--color-mc-red);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+#items-container > .inventory-message img {
+    width: 128px;
+    height: 128px;
+}
+
+/* Item */
+.item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: var(--inventory-item-size);
+    height: var(--inventory-item-size);
+    overflow: hidden;
+    font-size: var(--font-size-small);
+    box-shadow: inset 0 0 10px 0 attr(data-color type(<color>), var(--color-transparent));
+}
+.item:hover {
+    background-color: var(--color-white-15);
+}
+.item > img {
+    width: var(--inventory-item-img-size);
+    height: var(--inventory-item-img-size);
+    margin: 5px;
+}
+.item > span {
+    display: inline-block;
+}
+
+/* Item amount */
+.amount-x {
+    margin-right: 2.5px;
+    color: var(--color-mc-gray);
+}
+.amount-suffix {
+    margin-left: 1.5px;
+    color: var(--color-mc-gray);
+}
+
+/* Tooltip */
+#tooltip {
+    --frame-inset: var(--border-radius);
+    --tooltip-padding: 5px;
+
+    position: fixed;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    padding:
+    calc(var(--tooltip-padding) + var(--frame-inset))
+    calc(2 * var(--tooltip-padding) + var(--frame-inset));
+    background: var(--color-black-70);
+    border-radius: var(--border-radius);
+    font-size: var(--font-size-base);
+    pointer-events: none;
+    z-index: 1000;
+    visibility: hidden;
+}
+#tooltip.active {
+    visibility: visible;
+}
+#tooltip::before {
+    content: '';
+    position: absolute;
+    inset: var(--frame-inset);
+    border: 1px solid attr(data-color type(<color>), var(--color-transparent));
+    border-radius: 0;
+    pointer-events: none;
+}
+
+/* Tooltip name */
+#tooltip-name {
+    color: attr(data-color type(<color>), var(--color-text));
+    font-weight: bold;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>bazar - inventory</title>
+        <meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
+        <link href="/css/main.css" rel="stylesheet" />
+        <link href="/css/header.css" rel="stylesheet" />
+        <link href="/css/inventory.css" rel="stylesheet" />
+        <script src="js/main.js" defer></script>
+        <script type="module" src="/js/search.js" defer></script>
+        <script type="module" src="/js/inventory.js" defer></script>
+    </head>
+    <body>
+        <!-- Definicja filtra Minecraft Glint -->
+        <svg xmlns="http://www.w3.org/2000/svg" style="position: absolute; width: 0; height: 0;" aria-hidden="true">
+            <filter id="mcglint">
+                <feImage href="images/mcglint.gif" x="0" y="0" preserveAspectRatio="none" result="IMAGE"/>
+                <feBlend in="IMAGE" in2="SourceGraphic" mode="screen" result="BLEND"/>
+                <feComposite in="BLEND" in2="SourceGraphic" operator="in"/>
+            </filter>
+        </svg>
+
+        <header>
+            <nav class="flex-start">
+                <div>
+                    <a href="/">Items</a>
+                </div>
+                <div>
+                    <a href="/inventory.html">Inventory</a>
+                </div>
+            </nav>
+            <div class="search-wrapper">
+                <search class="navbar-search">
+                    <input type="search" id="navbar-search" placeholder=" " value="" autocomplete="off" autocapitalize="off" spellcheck="false"/>
+                    <span>Search</span>
+                </search>
+                <div class="suggestions-container hidden"></div>
+            </div>
+            <nav class="flex-end">
+                <div>
+                    <a href="/history.html">History</a>
+                </div>
+                <div>
+                    <a href="/my_offers.html">My offers</a>
+                </div>
+            </nav>
+        </header>
+        <main>
+            <div class="inventory-header">
+                <h2 id="inventory-player-name"></h2>
+
+                <div class="inventory-stats">
+                    <div class="inventory-purse-info">
+                        <span>Purse:</span>
+                        <div class="inventory-info-row">
+                            <span id="inventory-purse">0</span>
+                            <span>Coins</span>
+                        </div>
+                    </div>
+                    <div class="inventory-items-info inventory-info-row">
+                        <span id="inventory-item-count">0/0</span>
+                        <span class="stats-label">Items</span>
+                    </div>
+                </div>
+
+                <div class="inventory-controls">
+
+                    <label>
+                        <input id="inventory-hide-empty" type="checkbox">
+                        Hide empty items
+                    </label>
+
+                    <input id="inventory-search" type="search" placeholder="Search">
+
+                    <select id="inventory-sort">
+                        <option value="default" selected>Default Sort</option>
+                        <option value="name-asc">Name (A-Z)</option>
+                        <option value="name-desc">Name (Z-A)</option>
+                        <option value="amount-asc">Amount (Low to High)</option>
+                        <option value="amount-desc">Amount (High to Low)</option>
+                        <option value="rarity-asc">Rarity (Low to High)</option>
+                        <option value="rarity-desc">Rarity (High to Low)</option>
+                    </select>
+
+                </div>
+            </div>
+            <section id="items-container" class="scroll"></section>
+        </main>
+    </body>
+    <script>
+
+    </script>
+    <style>
+
+    </style>
+</html>

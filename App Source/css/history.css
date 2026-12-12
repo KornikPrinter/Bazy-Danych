@@ -1,0 +1,270 @@
+main {
+    flex-direction: column;
+}
+#history-page {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    gap: 10px;
+    outline: none;
+}
+/* Inventory message */
+.history-page-message {
+    position: relative;
+    border: 1px solid var(--color-orange);
+}
+#history-page > .inventory-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    font-size: 40px;
+    color: var(--color-mc-red);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+#history-page > .inventory-message img {
+    width: 128px;
+    height: 128px;
+}
+.history-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 10px;
+    border: 1px solid var(--color-orange);
+}
+.history-heading h2 {
+    margin: 0;
+    letter-spacing: 1px;
+    font-size: var(--font-size-large);
+}
+#history-summary, #history-page-info {
+    color: var(--color-mc-gray);
+    font-size: var(--font-size-small);
+}
+.history-filters {
+    display: grid;
+    grid-template-columns: minmax(180px, 2fr) repeat(4, minmax(120px, 1fr)) auto;
+    gap: 8px;
+    align-items: end;
+    padding: 10px;
+    border: 1px solid var(--color-orange);
+}
+.history-field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    color: var(--color-mc-gray);
+    font-size: var(--font-size-small);
+}
+.history-field input, .history-field select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: 32px;
+    padding: 5px 8px;
+    border: 1px solid var(--color-orange);
+    border-radius: var(--border-radius);
+    background: var(--color-transparent);
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--font-size-base);
+}
+.history-field select option {
+    color: #fff;
+    background: var(--color-bg);
+}
+.history-field input:focus, .history-field select:focus {
+    outline: 2px solid var(--color-orange);
+}
+.history-filter-actions button, .history-pagination button {
+    min-height: 32px;
+    padding: 5px 10px;
+    border: 1px solid var(--color-orange);
+    border-radius: var(--border-radius);
+    background: var(--color-transparent);
+    color: var(--color-text);
+    font: inherit;
+    cursor: pointer;
+}
+.history-filter-actions button:hover, .history-pagination button:hover:not(:disabled) {
+    background: var(--color-white-15);
+}
+.history-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 2px;
+}
+.history-group-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+.history-group-toggle input {
+    accent-color: var(--color-orange);
+    width: 16px;
+    height: 16px;
+}
+.history-content {
+    flex: 1;
+    min-height: 0;
+    border: 1px solid var(--color-orange);
+    overflow: auto;
+}
+.history-message {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 160px;
+    padding: 20px;
+    color: var(--color-mc-gray);
+    text-align: center;
+}
+.history-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+    font-size: var(--font-size-small);
+}
+.history-table th, .history-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid rgba(255,255,255,.12);
+    text-align: left;
+}
+.history-table th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: #292929;
+    color: var(--color-orange);
+    font-weight: bold;
+}
+.history-table tbody tr:hover {
+    background: var(--color-white-15);
+}
+.history-direction {
+    font-weight: bold;
+}
+.history-direction.buy { color: var(--color-mc-green); }
+.history-direction.sell { color: var(--color-mc-red); }
+.history-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+.history-item img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+.history-coins {
+    color: var(--color-mc-gold);
+}
+.history-offer {
+    margin: 8px;
+    border: 1px solid rgba(243,198,105,.65);
+    border-radius: var(--border-radius);
+}
+.history-offer summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 18px;
+    padding: 10px;
+    cursor: pointer;
+    list-style: none;
+    background: rgba(0,0,0,.2);
+}
+.history-offer summary::-webkit-details-marker { display: none; }
+.history-offer summary:hover { background: var(--color-white-15); }
+.history-offer-main {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+.history-offer-main img {
+    width: 28px;
+    height: 28px;
+}
+.history-offer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    color: var(--color-mc-gray);
+    font-size: var(--font-size-small);
+}
+.history-offer-stats {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+}
+.history-offer-status { font-weight: bold; }
+.history-offer-status.filled { color: var(--color-mc-green); }
+.history-offer-status.canceled { color: var(--color-mc-red); }
+.history-offer-status.active { color: var(--color-mc-yellow); }
+.history-offer-trades { padding: 0 8px 6px; }
+.history-offer-trades .history-table th { top: 0; }
+.history-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 0 10px;
+}
+.history-pagination button:disabled {
+    opacity: .35;
+    cursor: default;
+}
+#history-page-number {
+    min-width: 90px;
+    text-align: center;
+    font-size: var(--font-size-small);
+}
+@media (max-width: 900px) {
+    .history-filters {
+        grid-template-columns: repeat(3, minmax(120px, 1fr));
+    }
+    .history-item-field { grid-column: span 2; }
+}
+@media (max-width: 600px) {
+    .history-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
+    .history-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .history-item-field { grid-column: span 2; }
+    .history-filter-actions { grid-column: span 2; }
+    .history-filter-actions button { width: 100%; }
+    .history-toolbar { align-items: flex-start; flex-direction: column; }
+    .history-pagination { gap: 4px; }
+    .history-pagination button { padding-inline: 7px; }
+}
+
+.history-amount { color: #fff; }
+.history-coins { color: var(--color-mc-gold); }
+.history-instant-section {
+    margin: 8px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+.history-instant-section h3 {
+    margin: 0;
+    padding: 10px;
+    color: var(--color-orange);
+    font-size: var(--font-size-base);
+    background: rgba(0,0,0,.2);
+}

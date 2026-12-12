@@ -1,0 +1,310 @@
+/* Offers container */
+#offers-container {
+    --offer-max-width: 250px;
+
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    position: relative;
+    border: 1px solid var(--color-orange);
+    outline: none;
+}
+/* Inventory message */
+#offers-container > .inventory-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    font-size: 40px;
+    color: var(--color-mc-red);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+#offers-container > .inventory-message img {
+    width: 128px;
+    height: 128px;
+}
+
+/* Offers title */
+.offers-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    font-size: var(--font-size-large);
+}
+.offers-title-row > h2 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: bold;
+}
+
+/* Offers grid */
+#buy-offers,
+#sell-offers {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(var(--offer-max-width), 1fr));
+gap: 10px;
+padding: 10px;
+}
+
+/* Offer tile */
+.offer-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid var(--color-orange);
+    /*background-color: var(--color-black-70);*/
+}
+.offer-tile span {
+    white-space: nowrap;
+}
+.offer-misc-label {
+    color: var(--color-mc-gray);
+    font-size: var(--font-size-small);
+}
+
+/* Offer header */
+.offer-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.offer-header img {
+    width: 64px;
+    height: 64px;
+}
+.offer-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    font-size: var(--font-size-small);
+}
+.offer-item-name {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: var(--font-size-base);
+    font-weight: bold;
+}
+.offer-status[data-status="ACTIVE"],
+.offer-type-buy {
+    color: var(--color-mc-green);
+}
+.offer-status[data-status="CANCELED"],
+.offer-type-sell {
+    color: var(--color-mc-red);
+}
+.offer-item-name[data-status="FILLED"],
+.offer-coins-label,
+.offer-status[data-status="FILLED"] {
+    color: var(--color-mc-gold);
+}
+
+/* Offer progress info */
+.offer-progress-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+.offer-progress-filled,
+.offer-progress-unclaimed {
+    display: flex;
+    flex-direction: column;
+}
+.offer-progress-unclaimed {
+    text-align: right;
+}
+.offer-filled,
+.offer-unclaimed {
+    font-size: var(--font-size-base);
+}
+
+/* Offer progress bar */
+.offer-progress-bar {
+    height: 10px;
+    border: 1px solid var(--color-orange);
+    border-radius: var(--border-radius);
+    background: linear-gradient(
+        to right,
+        color-mix(
+            in srgb,
+            var(--color-mc-dark-red),
+                  var(--color-mc-green) calc(attr(data-value type(<number>)) / attr(data-max type(<number>)) * 100%)
+        ) calc(attr(data-value type(<number>)) / attr(data-max type(<number>)) * 100%),
+                                var(--color-transparent) 0
+    );
+}
+
+/* Offer tooltip */
+.offer-tooltip {
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 250px;
+    max-width: 350px;
+    padding: 10px;
+    border: 1px solid var(--color-orange);
+    border-radius: var(--border-radius);
+    background-color: var(--color-black-90);
+    font-size: var(--font-size-base);
+    pointer-events: none;
+    visibility: hidden;
+    z-index: 1000;
+}
+.offer-tooltip.active {
+    visibility: visible;
+}
+
+/* Tooltip header */
+.offer-tooltip-header {
+    display: flex;
+    flex-direction: column;
+    font-weight: bold;
+}
+
+/* Tooltip info */
+.offer-tooltip-info,
+.offer-tooltip [data-id="market"] {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.offer-tooltip-info > div,
+.offer-tooltip-market-info > div,
+.offer-tooltip-vendor {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.offer-tooltip-market-status {
+    font-weight: bold;
+}
+.offer-item-name[data-status="TOP"],
+.offer-tooltip-market-status[data-status="true"] {
+    color: var(--color-mc-dark-green);
+}
+.offer-tooltip-market-status[data-status="false"] {
+    color: var(--color-mc-dark-red);
+}
+
+/* Tooltip vendors */
+.offer-tooltip-vendors {
+    display: flex;
+    flex-direction: column;
+}
+.offer-tooltip-title {
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+.offer-tooltip-vendor [data-id="player"] {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.offer-tooltip-vendor [data-id="time"],
+.offer-tooltip-vendor[data-id="others"],
+.offer-confirm-dialog [data-id="countdown"] {
+    color: var(--color-mc-gray);
+    white-space: nowrap;
+}
+
+/* Offer actions */
+.offer-actions,
+.offer-confirm-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+.offer-actions input,
+.offer-confirm-actions input {
+    flex: 1;
+    border: 1px solid var(--color-orange);
+    border-radius: var(--border-radius);
+    background-color: var(--color-transparent);
+    color: inherit;
+    font-size: var(--font-size-base);
+    cursor: pointer;
+    transition: var(--transition-fast);
+}
+.offer-actions input:active,
+.offer-confirm-actions input:active {
+    position: relative;
+    top: 1.5px;
+    transition-duration: 0s;
+}
+.offer-actions input:focus-visible,
+.offer-confirm-actions input:focus-visible {
+    outline: 2px solid var(--color-orange);
+    background-color: var(--color-white-15);
+    transition-duration: 0s;
+}
+.offer-actions [data-id="cancel-offer"],
+.offer-confirm-actions [data-id="dialog-cancel"] {
+    grid-column: 1;
+    border-color: var(--color-mc-red);
+}
+.offer-actions [data-id="cancel-offer"]:hover,
+.offer-confirm-actions [data-id="dialog-cancel"]:hover {
+    border-color: var(--color-mc-red);
+    background: var(--color-white-15);
+    color: var(--color-mc-red);
+}
+.offer-actions [data-id="claim-offer"],
+.offer-confirm-actions [data-id="dialog-confirm"] {
+    grid-column: 2;
+    border-color: var(--color-mc-green);
+}
+.offer-actions [data-id="claim-offer"]:hover,
+.offer-confirm-actions [data-id="dialog-confirm"]:hover {
+    border-color: var(--color-mc-green);
+    background: var(--color-white-15);
+    color: var(--color-mc-green);
+}
+
+/* Toast message */
+.offer-toast {
+    position: fixed;
+    top: 10px;
+    left: 50%;
+    transform: translate(-50%, -20px);
+    padding: 10px 15px;
+    border: 1px solid var(--color-mc-green);
+    border-radius: var(--border-radius);
+    background: var(--color-black-70);
+    color: var(--color-mc-green);
+    opacity: 0;
+    pointer-events: none;
+    transition: var(--transition-fast);
+    z-index: 10000;
+}
+.offer-toast.active {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* Confirmation dialog */
+.offer-confirm-dialog[open] {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 300px;
+    margin: auto;
+    padding: 10px;
+    border: 1px solid var(--color-orange);
+    border-radius: var(--border-radius);
+    background: var(--color-bg);
+    color: var(--color-text);
+}
+.offer-confirm-dialog::backdrop {
+    background: var(--color-black-70);
+}
+.offer-confirm-dialog:focus-visible {
+    outline: 2px solid var(--color-orange);
+}
